@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Generator - Interactive Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-title {
+            color: #667eea;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .demo-examples {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .example-card {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .example-title {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .example-text {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .example-settings {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+        
+        .setting-badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .try-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .try-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .feature-name {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        
+        .feature-description {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-section">
+            <h1 class="demo-title">
+                <i class="fas fa-microphone-alt"></i>
+                AI Voice Generator Demo
+            </h1>
+            <p style="text-align: center; color: #718096; font-size: 1.1rem; margin-bottom: 30px;">
+                Explore the capabilities of our free, browser-based AI voice generator with these interactive examples.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-name">Smart Content</div>
+                    <div class="feature-description">AI generates content based on mood and genre</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎛️</div>
+                    <div class="feature-name">Advanced Controls</div>
+                    <div class="feature-description">Adjust speed, pitch, effects, and more</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💾</div>
+                    <div class="feature-name">Downloadable</div>
+                    <div class="feature-description">Save and replay your generated audio</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🆓</div>
+                    <div class="feature-name">100% Free</div>
+                    <div class="feature-description">No costs, no limits, runs in your browser</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="color: #4a5568; margin-bottom: 20px;">
+                <i class="fas fa-play-circle"></i> Interactive Examples
+            </h2>
+            
+            <div class="demo-examples">
+                <div class="example-card">
+                    <div class="example-title">
+                        <i class="fas fa-leaf"></i>
+                        Meditation Guide
+                    </div>
+                    <div class="example-text">
+                        "Take a deep breath in through your nose, and slowly exhale through your mouth. Feel your body relaxing with each breath. Let go of any tension in your shoulders, your jaw, your mind. You are safe, you are peaceful."
+                    </div>
+                    <div class="example-settings">
+                        <span class="setting-badge">Whisper Preset</span>
+                        <span class="setting-badge">Speed: 0.7</span>
+                        <span class="setting-badge">Calm Mood</span>
+                    </div>
+                    <button class="try-button" onclick="tryExample('meditation')">Try This Example</button>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-title">
+                        <i class="fas fa-bullhorn"></i>
+                        Product Commercial
+                    </div>
+                    <div class="example-text">
+                        "Don't miss this incredible limited-time offer! Our revolutionary product has already transformed thousands of lives worldwide. Act now and join the success story - your future self will thank you!"
+                    </div>
+                    <div class="example-settings">
+                        <span class="setting-badge">Radio Preset</span>
+                        <span class="setting-badge">Speed: 1.1</span>
+                        <span class="setting-badge">Energetic Mood</span>
+                    </div>
+                    <button class="try-button" onclick="tryExample('commercial')">Try This Example</button>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-title">
+                        <i class="fas fa-book-open"></i>
+                        Audiobook Narration
+                    </div>
+                    <div class="example-text">
+                        "The storm raged outside as Margaret stood at the window, her heart pounding with anticipation. Tonight would change everything. She had waited years for this moment, and now there was no turning back."
+                    </div>
+                    <div class="example-settings">
+                        <span class="setting-badge">Dramatic Preset</span>
+                        <span class="setting-badge">Speed: 0.8</span>
+                        <span class="setting-badge">Narrative Style</span>
+                    </div>
+                    <button class="try-button" onclick="tryExample('audiobook')">Try This Example</button>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Educational Content
+                    </div>
+                    <div class="example-text">
+                        "Welcome to today's lesson! Have you ever wondered why the sky appears blue? Today we're going to explore this fascinating phenomenon using simple science that anyone can understand."
+                    </div>
+                    <div class="example-settings">
+                        <span class="setting-badge">Natural Preset</span>
+                        <span class="setting-badge">Speed: 1.0</span>
+                        <span class="setting-badge">Friendly Tone</span>
+                    </div>
+                    <button class="try-button" onclick="tryExample('educational')">Try This Example</button>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-title">
+                        <i class="fas fa-robot"></i>
+                        Futuristic Announcement
+                    </div>
+                    <div class="example-text">
+                        "System initialization complete. Welcome to the future of artificial intelligence. All protocols are functioning within normal parameters. Prepare for an extraordinary experience."
+                    </div>
+                    <div class="example-settings">
+                        <span class="setting-badge">Robot Preset</span>
+                        <span class="setting-badge">Speed: 1.2</span>
+                        <span class="setting-badge">High Pitch</span>
+                    </div>
+                    <button class="try-button" onclick="tryExample('robot')">Try This Example</button>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-title">
+                        <i class="fas fa-microphone"></i>
+                        Podcast Introduction
+                    </div>
+                    <div class="example-text">
+                        "Hey there, amazing listeners! Welcome back to another episode. I'm incredibly excited to share today's topic with you because it's going to make a real difference in your daily life. Let's dive right in!"
+                    </div>
+                    <div class="example-settings">
+                        <span class="setting-badge">Natural Preset</span>
+                        <span class="setting-badge">Speed: 1.0</span>
+                        <span class="setting-badge">Conversational</span>
+                    </div>
+                    <button class="try-button" onclick="tryExample('podcast')">Try This Example</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="color: #4a5568; margin-bottom: 20px;">
+                <i class="fas fa-rocket"></i> Ready to Get Started?
+            </h2>
+            <p style="color: #718096; margin-bottom: 20px;">
+                These examples just scratch the surface! The full AI Voice Generator offers unlimited customization,
+                smart content generation, and professional-quality audio effects.
+            </p>
+            <div style="text-align: center;">
+                <a href="index.html" class="try-button" style="text-decoration: none; display: inline-block; padding: 15px 30px; font-size: 1.1rem;">
+                    <i class="fas fa-arrow-right"></i> Launch Full Generator
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script>
+        // Demo functionality
+        const examples = {
+            meditation: {
+                text: "Take a deep breath in through your nose, and slowly exhale through your mouth. Feel your body relaxing with each breath. Let go of any tension in your shoulders, your jaw, your mind. You are safe, you are peaceful, you are exactly where you need to be in this moment.",
+                preset: 'whisper',
+                mood: 'calm',
+                genre: 'meditation'
+            },
+            commercial: {
+                text: "Don't miss this incredible limited-time offer! Our revolutionary product has already transformed thousands of lives worldwide. Act now and join the success story - your future self will thank you for taking action today!",
+                preset: 'radio',
+                mood: 'energetic',
+                genre: 'commercial'
+            },
+            audiobook: {
+                text: "The storm raged outside as Margaret stood at the window, her heart pounding with a mixture of fear and anticipation. Tonight would change everything. She had waited years for this moment, and now, as lightning illuminated the dark sky, she knew there was no turning back.",
+                preset: 'dramatic',
+                mood: 'dramatic',
+                genre: 'audiobook'
+            },
+            educational: {
+                text: "Welcome to today's lesson! Have you ever wondered why the sky appears blue? Today we're going to explore this fascinating phenomenon using simple science that anyone can understand. Get ready to have your mind blown!",
+                preset: 'natural',
+                mood: 'friendly',
+                genre: 'educational'
+            },
+            robot: {
+                text: "System initialization complete. Welcome to the future of artificial intelligence. All protocols are functioning within normal parameters. Prepare for an extraordinary technological experience that will exceed all expectations.",
+                preset: 'robot',
+                mood: 'professional',
+                genre: 'announcement'
+            },
+            podcast: {
+                text: "Hey there, amazing listeners! Welcome back to another episode of our podcast. I'm incredibly excited to share today's topic with you because it's something that's going to make a real difference in your daily life. So grab your favorite drink, get comfortable, and let's dive right in!",
+                preset: 'natural',
+                mood: 'friendly',
+                genre: 'podcast'
+            }
+        };
+
+        function tryExample(exampleKey) {
+            const example = examples[exampleKey];
+            if (!example) return;
+
+            // Store example data for the main app
+            localStorage.setItem('demoExample', JSON.stringify(example));
+            
+            // Navigate to main app
+            window.location.href = 'index.html?demo=' + exampleKey;
+        }
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.example-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
